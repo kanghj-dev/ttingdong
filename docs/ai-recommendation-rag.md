@@ -71,7 +71,9 @@ CREATE TABLE IF NOT EXISTS user_recommendations (
 
 ## 5. 실행 위치
 
-CLAUDE.md 원칙: **AI 파이프라인 = FastAPI**(Claude 호출 + 후처리). 단 `@anthropic-ai/sdk`가 이미 web에 있고, 검색 캐시 cron이 `pg_cron → pg_net → Next 내부 라우트(/api/internal/refresh-feeds)` 패턴을 쓴다.
+> **구현 결과: 아래 "권장(MVP)"안 채택 — web(Next)에 구현됨** (`apps/web/lib/recommend/generate.ts`, 마이그레이션 `supabase/migrations/20260617000001_user_recommendations.sql`). FastAPI는 현재 골격만 유지(CLAUDE.md 참고).
+
+과거 설계 근거: `@anthropic-ai/sdk`가 이미 web에 있고, 검색 캐시 cron이 `pg_cron → pg_net → Next 내부 라우트(/api/internal/refresh-feeds)` 패턴을 쓴다.
 
 - **권장(MVP)**: 같은 패턴으로 **Next 내부 라우트** `/api/internal/refresh-recommendations` (SDK 재사용, CRON_SECRET 가드). 빠르게 검증.
 - **확장 시**: 배치가 무거워지면 FastAPI 워커로 이관(원칙 정합). 설계는 그대로 옮겨짐.
@@ -105,7 +107,7 @@ CLAUDE.md 원칙: **AI 파이프라인 = FastAPI**(Claude 호출 + 후처리). �
 > LLM 호출은 `@anthropic-ai/sdk`(web에 설치됨) + `zod`로 구조화 출력. 모델 `claude-sonnet-4-6`(CLAUDE.md), 대량이면 Haiku 4.5. `claude-api` 스킬 기준 확정.
 
 ### Phase 0 — 마이그레이션 (DB)
-- `bandding-db/.../20260617000001_user_recommendations.sql` (+ supabase 복사본)
+- `supabase/migrations/20260617000001_user_recommendations.sql`
   - `user_recommendations` 테이블(§4) + RLS(본인 SELECT) + `idx`.
   - cron 등록은 검색캐시와 동일하게 `pg_cron → pg_net → Next 내부 라우트` (즉시 함수 호출 아님 — LLM은 앱에서).
   - Vault 시크릿: `recommend_app_url`, `recommend_cron_secret` 재사용(이미 있음).

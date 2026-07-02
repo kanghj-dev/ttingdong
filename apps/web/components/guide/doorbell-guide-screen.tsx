@@ -1,6 +1,6 @@
 "use client";
 
-// 띵동이란? 가이드 — Lovable "dingdong" 디자인을 banttang 톤으로 포팅.
+// 띵동이란? 가이드 — Lovable "dingdong" 디자인을 ttingdong 톤으로 포팅.
 //   - shadcn 토큰 → 브랜드 그린/zinc 매핑, lucide → 인라인 SVG
 //   - "모아 파티" → 반띵 / 파티장·파티원 용어 사용
 //   - 띵동 동작은 실제 구현에 맞춤(채팅방 도착 알림 메시지 · 푸시 단정 X · 취소/자동수령 문구 제거)

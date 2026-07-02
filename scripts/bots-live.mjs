@@ -10,7 +10,7 @@
 //
 // --group N : 봇을 10명씩 묶은 군(1군=bot01~10 / 2군=bot11~20 / 3군=bot21~30)만 관찰. 쉼표로 다중(--group 1,2).
 //
-// 인증은 banttang_user_id 쿠키(lib/auth.ts). 상태 읽기는 service key로 직접.
+// 인증은 ttingdong_user_id 쿠키(lib/auth.ts). 상태 읽기는 service key로 직접.
 // 페르소나 정의는 scripts/bot-personas.mjs (그 파일만 고치면 됨).
 //
 // 결정파일(--act) 형식: [{ "key":"haneul", "action":"create_post", "category":"question", "title":"...", "body":"..." }, ...]

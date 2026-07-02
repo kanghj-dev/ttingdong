@@ -3,7 +3,6 @@
 // 채팅방 회원 프로필의 "신고하기 / 차단" 서버 액션.
 //   - submitChatReport : reports 테이블에 신고 적재 → 운영자(/admin/reports) 큐로.
 //   - toggleBlockUser  : user_blocks 토글(차단/해제). 상대 메시지 숨김은 클라이언트.
-//   - getBlockedUserIds: 내가 차단한 회원 id 목록(채팅 타임라인 필터용).
 // 신원은 getCurrentUser()로, 쓰기는 admin 클라이언트(RLS 우회)지만 항상 본인 id로만 적재.
 
 import { getCurrentUser } from "@/lib/auth";
@@ -77,13 +76,4 @@ export async function toggleBlockUser(targetUserId: string, block: boolean): Pro
     if (error) return { ok: false, error: error.message };
   }
   return { ok: true };
-}
-
-// 내가 차단한 회원 id 목록.
-export async function getBlockedUserIds(): Promise<string[]> {
-  const me = await getCurrentUser();
-  if (!me) return [];
-  const admin = createAdminClient();
-  const { data } = await admin.from("user_blocks").select("blocked_id").eq("blocker_id", me.id);
-  return ((data ?? []) as { blocked_id: string }[]).map((r) => r.blocked_id);
 }

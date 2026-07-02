@@ -1,4 +1,4 @@
-# 반띵 (Banttang)
+# 띵동 (Ttingdong)
 
 > 위치 기반 1인 가구 공동구매 매칭 서비스
 
@@ -9,10 +9,10 @@
 ## 모노레포 구조
 
 ```
-banttang/
+ttingdong/
 ├── apps/
 │   ├── web/        # Next.js 14 (App Router) + TS + Tailwind + shadcn/ui
-│   └── api/        # FastAPI (Python 3.11) — OCR, 알림톡, 결제 콜백 등 보조 서버
+│   └── api/        # FastAPI (Python 3.11) — 현재 미사용, 골격만 유지 (CLAUDE.md 참고)
 ├── packages/
 │   └── shared/     # Pydantic ↔ TS 공통 타입
 └── supabase/
@@ -26,7 +26,6 @@ banttang/
 - Node.js ≥ 20
 - Python ≥ 3.11
 - [Supabase CLI](https://supabase.com/docs/guides/cli)
-- (선택) Redis — 선착순 락/캐시 테스트 시
 
 ### 2. 환경 변수
 ```bash

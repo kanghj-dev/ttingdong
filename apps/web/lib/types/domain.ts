@@ -1,5 +1,5 @@
-// 반띵 도메인 타입.
-// 실제 Supabase 스키마(bandding-db/supabase/migrations/20260520000001_initial_schema.sql) 기준.
+// 띵동 도메인 타입.
+// 실제 Supabase 스키마(supabase/migrations/20260520000001_initial_schema.sql) 기준.
 // supabase gen types typescript로 자동 생성되는 타입이 들어오면 이 파일은 재-export로 줄어든다.
 
 export type PartyCategory =

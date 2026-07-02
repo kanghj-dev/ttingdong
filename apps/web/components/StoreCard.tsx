@@ -13,7 +13,7 @@ export type StoreCardData = {
   image: string | null;
   // 지정 시 카드 우측에 "반띵" 버튼 노출 → 해당 경로로 이동(모집글 생성 등).
   // 배달 목록 카드에서 사용.
-  banttangHref?: string;
+  ttingdongHref?: string;
   // 찜 저장 종류 — 음식점/주변마켓=store, 쇼핑=product. 지정하면 하트가 영구 저장됨.
   favoriteKind?: "store" | "product";
   // 이미 찜한 항목이면 하트 채워서 시작.
@@ -27,7 +27,7 @@ export function StoreCard({
   subtitle,
   link,
   image,
-  banttangHref,
+  ttingdongHref,
   favoriteKind,
   initialFavorited,
   reason,
@@ -101,9 +101,9 @@ export function StoreCard({
         }
         initialLiked={initialFavorited}
       />
-      {banttangHref && (
+      {ttingdongHref && (
         <Link
-          href={banttangHref as never}
+          href={ttingdongHref as never}
           aria-label="반띵하기"
           title="반띵하기"
           className="absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full bg-brand text-white shadow-md transition-opacity active:opacity-80"

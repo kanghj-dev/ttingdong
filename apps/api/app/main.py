@@ -1,13 +1,15 @@
-"""반띵 FastAPI 진입점.
+"""띵동 FastAPI 진입점 (현재 미사용 — 골격만 유지).
 
-이 서버는 Supabase로 처리하기 어려운 작업만 담당한다.
-- 영수증 OCR + Claude 검증 (동기: 성공 시 receipts row INSERT)
-- 파티 라이프사이클 (호스트 거래 완료 처리)
-- 카카오 알림톡 발송 (예정)
-- 혜택 정보 크롤링 스케줄링 (예정)
+MVP는 웹(Next.js)에서 Supabase를 직접 호출하고, Claude 검증도 Next.js
+서버 라우트/액션에서 직접 수행하는 구조로 수렴했다. 이 서버는 지금 어떤
+웹 경로에서도 호출되지 않으며, 아래 책임들은 보류 상태다(CLAUDE.md 참고).
 
-결제는 카카오톡 송금(외부)이라 PG 콜백 라우터는 없다.
-모집 마감/채팅방 오픈은 DB trigger가 처리하므로 분산 락도 사용하지 않는다.
+- (보류) 영수증 OCR + Claude 검증 → 웹으로 이동
+- (보류) 카카오 알림톡 발송
+- (보류) 혜택 정보 크롤링 스케줄링
+
+실제로 무거운 작업/외부 연동이 필요해지면 RFC로 라우터를 되살린다.
+health check + config + supabase admin client 골격만 남겨둔다.
 """
 from __future__ import annotations
 
@@ -18,17 +20,16 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
-from app.routers import health, matching, ocr, parties, payments
+from app.routers import health
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-    # TODO: APScheduler / Redis 풀 초기화 위치
     yield
 
 
 app = FastAPI(
-    title="반띵 API",
+    title="띵동 API",
     version="0.1.0",
     lifespan=lifespan,
 )
@@ -42,7 +43,3 @@ app.add_middleware(
 )
 
 app.include_router(health.router)
-app.include_router(ocr.router, prefix="/ocr", tags=["ocr"])
-app.include_router(matching.router, prefix="/matching", tags=["matching"])
-app.include_router(payments.router, prefix="/payments", tags=["payments"])
-app.include_router(parties.router, prefix="/parties", tags=["parties"])

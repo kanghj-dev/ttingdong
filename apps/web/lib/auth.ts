@@ -2,9 +2,9 @@ import { cookies } from "next/headers";
 import { getServiceClient } from "./supabase/admin";
 import { createClient as createSsrClient } from "./supabase/server";
 
-export const COOKIE_NAME = "banttang_user_id";
-export const ADDRESS_COOKIE = "banttang_address";
-export const ADDRESS_COORDS_COOKIE = "banttang_address_coords";
+export const COOKIE_NAME = "ttingdong_user_id";
+export const ADDRESS_COOKIE = "ttingdong_address";
+export const ADDRESS_COORDS_COOKIE = "ttingdong_address_coords";
 
 export type CurrentUser = {
   id: string;
@@ -43,7 +43,7 @@ export async function requireCurrentUser(): Promise<CurrentUser> {
 }
 
 // 서버 액션/라우트에서 "로그인한 유저 id"만 필요할 때 쓰는 단일 신원 소스.
-// 이 앱은 커스텀 쿠키(banttang_user_id)와 Supabase 세션(sb-*)을 병행하는데,
+// 이 앱은 커스텀 쿠키(ttingdong_user_id)와 Supabase 세션(sb-*)을 병행하는데,
 // 둘 중 하나만 있어도(가입 직후/세션 만료 등) 동작하도록 커스텀 쿠키 우선 + 세션 폴백.
 // 커스텀 쿠키는 서버에서만 httpOnly로 세팅하므로 신뢰 가능.
 export async function getAuthedUserId(): Promise<string | null> {

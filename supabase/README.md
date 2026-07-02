@@ -1,16 +1,20 @@
-# 반띵 (Bandding) — Supabase DB Schema
+# 띵동 (Ttingdong) — Supabase DB Schema
 
 동네 1인가구 공동구매 서비스 MVP의 Supabase 데이터베이스 스키마입니다.
+이 폴더가 스키마의 **단일 소스**입니다. (예전엔 `bandding-db/`로 분리돼 있었으나 `supabase/`로 통합됨)
 
 ## 📂 파일 구성
 
 ```
-bandding-db/
-├── supabase/migrations/
+supabase/
+├── config.toml                              # 로컬 Supabase CLI 설정
+├── migrations/
 │   ├── 20260520000001_initial_schema.sql   # 테이블/인덱스/함수/트리거/뷰
 │   ├── 20260520000002_rls_policies.sql     # RLS 정책 + Realtime
 │   ├── 20260520000003_storage.sql          # Storage 버킷 + 정책
-│   └── 20260520000004_seed.sql             # 베타 동네/픽업장소 시드
+│   ├── 20260520000004_seed.sql             # 베타 동네/픽업장소 시드
+│   └── ...                                  # 이후 증분 마이그레이션
+├── seed.sql                                 # CLI db reset 시드
 ├── database.types.ts                        # TypeScript 타입 정의
 └── test_scenario.sql                        # E2E 검증 시나리오
 ```
@@ -20,19 +24,16 @@ bandding-db/
 ### Supabase CLI 사용 (권장)
 
 ```bash
-# 1. Supabase 프로젝트 디렉토리에서 migrations 폴더에 SQL 복사
-cp -r bandding-db/supabase/migrations/* <your-project>/supabase/migrations/
-
-# 2. 로컬에서 검증
+# 로컬에서 검증 (migrations 적용 + seed)
 supabase db reset
 
-# 3. 원격 적용
+# 원격 적용
 supabase db push
 ```
 
 ### Supabase Studio (SQL Editor) 사용
 
-`supabase/migrations/` 안의 4개 파일을 순서대로 실행하세요.
+`migrations/` 안의 파일을 이름순(타임스탬프 오름차순)으로 실행하세요.
 
 ### ⚠️ 사전 준비
 

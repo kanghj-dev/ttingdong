@@ -9,7 +9,7 @@ export function GuideShareButton() {
 
   async function onShare() {
     const url =
-      typeof window !== "undefined" ? window.location.href : "https://banttang.app/guide";
+      typeof window !== "undefined" ? window.location.href : "https://ttingdong.app/guide";
     const data = {
       title: "반띵 거래 방법",
       text: "이웃과 함께 사면 더 싸게! 반띵 거래 방법을 확인해보세요.",

@@ -13,7 +13,7 @@ export async function POST() {
   }
   // soorimoo 커스텀 쿠키
   cookies().delete(COOKIE_NAME);
-  // 주소 쿠키(banttang_address/_coords)는 지우지 않는다 — 위치는 profiles.neighborhood_id에
+  // 주소 쿠키(ttingdong_address/_coords)는 지우지 않는다 — 위치는 profiles.neighborhood_id에
   // 영속되며, 실제 로그아웃이 저장된 위치를 리셋하면 재로그인 시 온보딩으로 튕긴다.
   // 위치를 다시 잡고 싶을 때는 "위치 재설정"(onboarding DELETE 엔드포인트)을 쓴다.
   return NextResponse.json({ ok: true });

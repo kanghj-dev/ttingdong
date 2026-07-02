@@ -11,11 +11,8 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getAuthedUserId } from "@/lib/auth";
 
-// [TEMP-DEV] 띵동 기능 테스트를 위해 윈도우를 30일로 확장. 운영 배포 전 원복:
-//   const ACTIVATION_BEFORE_MS = 15 * 60 * 1000;
-//   const ACTIVATION_AFTER_MS = 60 * 60 * 1000;
-const ACTIVATION_BEFORE_MS = 30 * 24 * 60 * 60 * 1000;
-const ACTIVATION_AFTER_MS = 30 * 24 * 60 * 60 * 1000;
+const ACTIVATION_BEFORE_MS = 15 * 60 * 1000;
+const ACTIVATION_AFTER_MS = 60 * 60 * 1000;
 const COOLDOWN_MS = 5 * 1000;
 
 export async function ringDoorbell(

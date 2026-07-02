@@ -1,7 +1,7 @@
 # Supabase 로컬 개발 설정. `supabase init` 산출물의 기본값을 그대로 두되 PostGIS만 활성화.
 # 자세한 옵션: https://supabase.com/docs/guides/cli/config
 
-project_id = "banttang"
+project_id = "ttingdong"
 
 [api]
 enabled = true

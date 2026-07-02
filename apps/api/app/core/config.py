@@ -15,19 +15,9 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     # Supabase (신규 키 체계: sb_publishable_... / sb_secret_...)
+    # 골격 유지용. OCR/Claude/알림톡/크롤링 관련 설정은 해당 기능을 되살릴 때 함께 추가한다.
     supabase_url: str = Field(..., alias="NEXT_PUBLIC_SUPABASE_URL")
     supabase_secret_key: str = Field(..., alias="SUPABASE_SECRET_KEY")
-
-    # Claude
-    anthropic_api_key: str = Field(..., alias="ANTHROPIC_API_KEY")
-    anthropic_model: str = Field("claude-sonnet-4-6", alias="ANTHROPIC_MODEL")
-
-    # CLOVA OCR
-    clova_ocr_secret: str | None = Field(None, alias="CLOVA_OCR_SECRET")
-    clova_ocr_invoke_url: str | None = Field(None, alias="CLOVA_OCR_INVOKE_URL")
-
-    # Redis
-    redis_url: str = Field("redis://localhost:6379/0", alias="REDIS_URL")
 
     # CORS — Next.js 개발/배포 origin
     cors_allow_origins: list[str] = Field(

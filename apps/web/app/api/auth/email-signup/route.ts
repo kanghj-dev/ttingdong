@@ -74,7 +74,7 @@ export async function POST(req: Request) {
       console.error("[email-signup] 세션 생성 실패(signInWithPassword):", signErr);
     }
 
-    // 커스텀 쿠키(banttang_user_id) — 기존 라우트 호환용. Supabase 세션과 함께 세팅.
+    // 커스텀 쿠키(ttingdong_user_id) — 기존 라우트 호환용. Supabase 세션과 함께 세팅.
     cookies().set({
       name: COOKIE_NAME,
       value: userId,

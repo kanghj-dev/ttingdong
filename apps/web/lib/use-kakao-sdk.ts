@@ -46,7 +46,7 @@ function loadSdk(key: string): Promise<void> {
     };
 
     const existing = document.querySelector<HTMLScriptElement>(
-      'script[data-banttang="kakao-sdk"]',
+      'script[data-ttingdong="kakao-sdk"]',
     );
     if (existing) {
       // 이미 추가됐으면 kakao namespace 등장을 기다림
@@ -64,7 +64,7 @@ function loadSdk(key: string): Promise<void> {
     const s = document.createElement("script");
     s.src = SDK_SRC(key);
     s.async = true;
-    s.dataset.banttang = "kakao-sdk";
+    s.dataset.ttingdong = "kakao-sdk";
     s.addEventListener("load", onScriptLoaded);
     s.addEventListener("error", () =>
       reject(new Error("SDK 스크립트 fetch 실패")),

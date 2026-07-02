@@ -190,7 +190,7 @@ export async function GET(req: Request) {
       headers: {
         // 일부 사이트는 봇 UA를 차단 → 일반 브라우저 UA로 위장
         "user-agent":
-          "Mozilla/5.0 (compatible; BanttangBot/1.0; +https://banttang.app) AppleWebKit/537.36",
+          "Mozilla/5.0 (compatible; TtingdongBot/1.0; +https://ttingdong.app) AppleWebKit/537.36",
         accept: "text/html,application/xhtml+xml",
         // 한국 쇼핑몰이 지역별로 다른 마크업/가격을 줄 때 한국어 페이지를 받도록.
         "accept-language": "ko-KR,ko;q=0.9,en;q=0.8",

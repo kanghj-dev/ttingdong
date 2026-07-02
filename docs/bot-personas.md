@@ -763,7 +763,7 @@
 봇의 "두뇌"는 **Claude Code 세션**이 맡으므로, VS Code에서도 **Claude Code 확장** 안에서 돌리면 CLI와 완전히 동일하고 **`ANTHROPIC_API_KEY` 비용이 들지 않는다**(구독에 포함된 세션이 판단함).
 
 1. VS Code에 **Claude Code 확장** 설치 → 사이드바에서 Claude Code 패널 열기 (또는 명령 팔레트 `Claude Code`).
-2. 이 저장소 폴더(`banttang/`)를 연 상태에서 Claude Code 세션을 시작.
+2. 이 저장소 폴더(`ttingdong/`)를 연 상태에서 Claude Code 세션을 시작.
 3. 세션에 그냥 말한다:
 
    > **"봇 돌려"**

@@ -1,7 +1,7 @@
 # 핫딜 애그리게이터 (커뮤니티 크롤링) — 분석 & 적용 설계
 
 > 입력: `hotdeal_crawl_reference_1.html` (크롤 레퍼런스, 참조 repo: krepe90/user-hotdeal-bot)
-> 상태: 분석 / 결정 대기
+> 상태: **A안(Next 내부 라우트)으로 구현 완료** — `apps/web/lib/hotdeal/crawl.ts`, `apps/web/app/_actions/hotdeal.ts`, 마이그레이션 `supabase/migrations/20260617000003_hotdeals.sql`. 아래는 결정 당시 설계 기록(FastAPI 옵션은 채택 안 됨).
 > 관련: 현재 임시 핫딜 탭(공구+저가쇼핑, [StoreFeedTabs](../apps/web/components/StoreFeedTabs.tsx)) → 이 설계로 대체/보강
 
 ## 1. 설계서 요약
@@ -22,15 +22,15 @@
 
 흐름: `pg_cron(매시) → pg_net → Edge Function(fetch·parse·normalize·dedup) → Postgres(deals) → Next RSC read`.
 
-## 2. banttang 적합성 판단
+## 2. ttingdong 적합성 판단
 
 - **장점**: CLAUDE.md가 이미 "혜택정보 크롤링 스케줄러"를 로드맵에 둠. 스토어 = "혜택·쿠폰·정보" 공간이라 핫딜 피드는 결이 맞음. 재방문 유인(매시 갱신되는 신선한 콘텐츠).
-- **주의**: 이 핫딜들은 **전자제품 등 범용·비위치기반**이라 banttang 코어(1인가구 위치 매칭·공동구매)와는 결이 다름. → "딜 정보 큐레이션" 보조 기능으로 자리매김. 우리 **공구(전환 목표)는 핫딜 탭 상단에 고정**하고 크롤 핫딜을 그 아래 두는 게 제품상 맞음.
+- **주의**: 이 핫딜들은 **전자제품 등 범용·비위치기반**이라 ttingdong 코어(1인가구 위치 매칭·공동구매)와는 결이 다름. → "딜 정보 큐레이션" 보조 기능으로 자리매김. 우리 **공구(전환 목표)는 핫딜 탭 상단에 고정**하고 크롤 핫딜을 그 아래 두는 게 제품상 맞음.
 - **⚠ 법적/ToS 리스크(중요)**: 뽐뿌·루리웹·클리앙 등은 **스크래핑 금지 약관**이 있을 수 있고, 제목/본문은 저작물. 상업 서비스에서 무단 수집·재배포는 분쟁 소지. **완화책**: ① RSS 우선(공식 제공), ② 원문 링크백(detail_url로 트래픽 환원, 본문 미저장·제목+메타만), ③ 저빈도 크롤·robots.txt 준수·UA 명시, ④ 출처 표기. **법무 검토 후 진행 권장.**
 
-## 3. 적용 아키텍처 (banttang 버전)
+## 3. 적용 아키텍처 (ttingdong 버전)
 
-설계서의 흐름을 banttang의 **기존 패턴에 맞춰** 변형:
+설계서의 흐름을 ttingdong의 **기존 패턴에 맞춰** 변형:
 
 ```
 pg_cron(매시 20분) → pg_net → /api/internal/refresh-hotdeals (CRON_SECRET)
@@ -42,7 +42,7 @@ pg_cron(매시 20분) → pg_net → /api/internal/refresh-hotdeals (CRON_SECRET
 | 안 | 설명 | 장 / 단 |
 |---|---|---|
 | **A. Next 내부 라우트** (권장) | `refresh-feeds`·`refresh-recommendations`와 동일 패턴 | 기존 인프라(CRON_SECRET·Vault·pg_net) 재사용 / 웹앱에 크롤 로직 혼재, Node euc-kr 디코딩·HTML 파서 의존성 |
-| B. Supabase Edge Function | 설계서 원안(Deno) | DB 인접·Deno TextDecoder euc-kr 기본 지원 / banttang 미사용 런타임 신규 도입·배포 추가 |
+| B. Supabase Edge Function | 설계서 원안(Deno) | DB 인접·Deno TextDecoder euc-kr 기본 지원 / ttingdong 미사용 런타임 신규 도입·배포 추가 |
 | C. FastAPI 워커 | CLAUDE.md 지정처("크롤링 스케줄러=FastAPI") | Python 파싱(bs4/feedparser) 강력 / apps/api 활성화·Railway 배포 surface 추가 |
 
 → **A 권장**: 이미 `pg_cron→pg_net→/api/internal/*`가 돌고 있어 추가 인프라 0. Node 20은 full-ICU라 `TextDecoder('euc-kr'|'cp949')` 동작. HTML 파서만 추가(`node-html-parser`, 경량).

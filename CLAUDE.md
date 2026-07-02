@@ -1,12 +1,12 @@
 # CLAUDE.md
 
-이 문서는 Claude Code가 반띵 프로젝트에서 작업할 때 참조하는 컨텍스트입니다. 새 세션이 시작될 때마다 먼저 읽어주세요.
+이 문서는 Claude Code가 띵동 프로젝트에서 작업할 때 참조하는 컨텍스트입니다. 새 세션이 시작될 때마다 먼저 읽어주세요.
 
 > 📄 **제품 요구사항(PRD)은 [`docs/PRD.md`](docs/PRD.md) 참고.** 기능·플로우·KPI 같은 제품 레벨 명세가 필요할 때는 이 문서가 아니라 PRD를 우선 본다.
 
 ## 프로젝트 개요
 
-**반띵 (가제)** — 위치 기반 1인 가구 공동구매 매칭 서비스
+**띵동 (가제)** — 위치 기반 1인 가구 공동구매 매칭 서비스
 
 ### 한 줄 정의
 같은 구매 목적을 가진 1인 가구를 위치 기반으로 매칭해 온/오프라인 구매 과정의 비용·잉여물·스트레스를 해소한다.
@@ -29,7 +29,7 @@
 ### 프론트엔드
 - **Next.js 14+ (App Router) + TypeScript** — PWA 설정 필수
 - **Tailwind CSS + shadcn/ui**
-- **Zustand** (클라이언트 상태) + **TanStack Query** (FastAPI 호출 캐싱)
+- **Zustand** (클라이언트 상태) + **TanStack Query** (서버 상태 캐싱)
 - **Kakao Map JavaScript SDK** — 지도, 거리 계산, 안전장소 추천
 - 배포: **Vercel**
 
@@ -42,16 +42,16 @@
 - **Storage 버킷** — `party-photos`(public), `receipts`(private, signed URL), `profile-images`(public, Phase 2)
 - **RLS (Row Level Security)** — 권한 제어는 반드시 RLS 정책으로. 백엔드 코드 분산 금지. 헬퍼: `is_party_member`, `is_party_host`, `is_room_member` (`SECURITY DEFINER`로 RLS 재귀 방지).
 
-### FastAPI (보조 서버)
-무거운 작업·외부 연동만 담당. Next.js → FastAPI → Supabase 흐름.
+### FastAPI (보조 서버) — 현재 미사용, 틀만 유지
+> ⚠️ MVP는 웹(Next.js)에서 Supabase 직접 호출 + Next.js 서버 액션/라우트로 Claude를 직접 호출하는 구조로 수렴했다. 아래 FastAPI 책임들은 **현재 구현하지 않으며(취소선)**, `apps/api`에는 부팅 가능한 골격(health check + config + supabase admin client)만 남겨둔다. 실제로 필요해지면 RFC로 되살린다.
 
-- **Python 3.11 + FastAPI + Pydantic v2**
-- **영수증 OCR + Claude 검증 파이프라인**
-  - 1차: 네이버 CLOVA OCR
-  - 2차: Claude Sonnet 4.6으로 금액/상호/날짜 합리성 판단
-- **카카오 알림톡 발송** (비즈뿌리오 또는 알리고)
-- **혜택정보 크롤링 스케줄러** (청년몽땅정보통 등) — APScheduler 또는 ARQ
-- 배포: **Railway**
+- **Python 3.11 + FastAPI + Pydantic v2** (골격 유지)
+- ~~**영수증 OCR + Claude 검증 파이프라인**~~ — Claude 검증은 웹(`apps/web/lib/receipt/extract.ts` 등)으로 이동
+  - ~~1차: 네이버 CLOVA OCR~~
+  - ~~2차: Claude Sonnet 4.6으로 금액/상호/날짜 합리성 판단~~
+- ~~**카카오 알림톡 발송** (비즈뿌리오 또는 알리고)~~
+- ~~**혜택정보 크롤링 스케줄러** (청년몽땅정보통 등) — APScheduler 또는 ARQ~~
+- 배포: **Railway** (미사용)
 
 > 참고: 결제는 카카오톡 송금(외부)이라 **PG 콜백 수신 라우터는 없다.** 모집 마감/채팅방 오픈도 DB trigger로 처리하므로 별도 **Redis 분산 락은 사용하지 않는다.** 추후 진짜로 필요해지면 RFC로 재검토.
 
@@ -92,7 +92,7 @@ lat/lng 컬럼만 두고 애플리케이션 레벨에서 거리 계산하지 말
 
 ## 도메인 모델
 
-정식 정의는 `bandding-db/`. 여기서는 빠른 참조용 요약만.
+정식 정의는 `supabase/`. 여기서는 빠른 참조용 요약만.
 
 - **profiles** — Supabase Auth(`auth.users`) 연동 프로필. 신뢰점수 컬럼(`good/bad/total_review_count`, `transaction_count`, `level`)을 trigger로 갱신.
 - **parties** — 모집글. **단일 테이블 + `category` enum(`delivery` Phase 1 / `grocery` Phase 2)**. 위치(`geography`), 정원, 마감, 상태(`recruiting/closed/in_progress/completed/cancelled`).
@@ -117,37 +117,35 @@ lat/lng 컬럼만 두고 애플리케이션 레벨에서 거리 계산하지 말
 ## 디렉터리 구조
 
 ```
-banttang/
+ttingdong/
 ├── apps/
 │   ├── web/                    # Next.js
 │   │   ├── app/
 │   │   ├── components/
 │   │   ├── lib/
-│   │   │   ├── supabase/      # 클라이언트, 서버 인스턴스
-│   │   │   └── api/           # FastAPI 호출 래퍼
+│   │   │   └── supabase/      # 클라이언트, 서버 인스턴스
 │   │   └── ...
-│   └── api/                    # FastAPI
+│   └── api/                    # FastAPI (현재 미사용, 골격만)
 │       ├── app/
-│       │   ├── routers/
-│       │   ├── services/      # ocr, kakao_alimtalk 등
-│       │   ├── workers/       # 크롤러, 스케줄러
+│       │   ├── routers/       # health 뿐
+│       │   ├── services/      # (보류) 비어 있음
+│       │   ├── workers/       # (보류) 비어 있음
 │       │   └── core/          # config, supabase admin client
 │       └── tests/
 ├── packages/
 │   └── shared/                 # 공통 타입 (Pydantic ↔ TS)
-├── bandding-db/                # DB 스키마 단일 소스 (마이그레이션·RLS·TS 타입·README)
-│   ├── supabase/migrations/
-│   ├── database.types.ts
-│   └── README.md
-├── supabase/                   # 로컬 Supabase CLI 설정 (config, seed)
+├── supabase/                   # DB 스키마 단일 소스 + 로컬 CLI 설정
 │   ├── config.toml
-│   ├── migrations/            # bandding-db에서 복사해 사용
-│   └── seed.sql
+│   ├── migrations/            # 마이그레이션·RLS·트리거 (진실의 원천)
+│   ├── seed.sql
+│   ├── database.types.ts      # TS 타입
+│   ├── test_scenario.sql      # E2E 시나리오 검증 SQL
+│   └── README.md              # 설계 의도·규칙
 ├── docs/                       # PRD 등 제품 문서
 └── CLAUDE.md
 ```
 
-> **스키마 작업 시 진실의 원천은 `bandding-db/`.** `supabase/migrations/`는 로컬 실행용 복사본.
+> **스키마 작업 시 진실의 원천은 `supabase/migrations/`.** 예전엔 `bandding-db/`와 분리돼 있었으나 `supabase/`로 통합됨.
 
 ## 성공 지표 (6주 시점)
 
@@ -155,7 +153,7 @@ banttang/
 - DAU/WAU ≥ 0.3
 - 1인당 첫 거래까지 7일 이내
 - NPS ≥ 30
-- 인터뷰 10명 중 7명이 "단톡방·당근 대신 반띵 쓰겠다"
+- 인터뷰 10명 중 7명이 "단톡방·당근 대신 띵동 쓰겠다"
 
 **실패 판단**: 거래 성사율 20% 미만 또는 재방문율 10% 미만 → 핵심 가설 재검증.
 
@@ -192,7 +190,7 @@ banttang/
 ## 작업 시 Claude에게 부탁
 
 1. **Supabase로 충분한 작업을 FastAPI로 옮기지 마세요.** 새 엔드포인트 만들기 전에 RLS + Supabase 클라이언트 직접 호출로 가능한지 먼저 검토.
-2. **스키마 변경은 `bandding-db/supabase/migrations/`에 새 SQL 파일 추가로.** 대시보드 직접 수정 금지. 변경 후 `database.types.ts`도 같이 갱신.
+2. **스키마 변경은 `supabase/migrations/`에 새 SQL 파일 추가로.** 대시보드 직접 수정 금지. 변경 후 `supabase/database.types.ts`도 같이 갱신.
 3. **시크릿 키 노출 금지.** 환경변수는 `.env.local` (gitignore됨), 예시는 `.env.example`로.
 4. **Claude API 호출 시 모델은 `claude-sonnet-4-6` 또는 최신 안정 버전 사용.** 비용 민감한 작업은 Haiku 검토.
 5. **외부 API 응답은 항상 Pydantic으로 검증.** OCR·알림톡 응답 그대로 신뢰 금지.
@@ -212,11 +210,11 @@ banttang/
 
 ## DB 스키마
 
-테이블 구조, RLS 정책, 트리거는 `./bandding-db/`를 참고:
-- 스키마 정의: `bandding-db/supabase/migrations/20260520000001_initial_schema.sql`
-- RLS 정책: `bandding-db/supabase/migrations/20260520000002_rls_policies.sql`
-- TS 타입: `bandding-db/database.types.ts`
-- 설계 의도/규칙: `bandding-db/README.md`
+테이블 구조, RLS 정책, 트리거는 `./supabase/`를 참고:
+- 스키마 정의: `supabase/migrations/20260520000001_initial_schema.sql`
+- RLS 정책: `supabase/migrations/20260520000002_rls_policies.sql`
+- TS 타입: `supabase/database.types.ts`
+- 설계 의도/규칙: `supabase/README.md`
 
 Supabase 쿼리를 작성하거나 새 테이블/컬럼을 추가할 때는
 반드시 위 파일들을 먼저 확인하고, 기존 네이밍/RLS 패턴을 따를 것.

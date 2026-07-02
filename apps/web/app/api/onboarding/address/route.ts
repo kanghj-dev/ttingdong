@@ -130,7 +130,7 @@ export async function POST(req: Request) {
     // rin의 중간지점 추천(recommend-midpoint)이 auth.users.user_metadata.home를 읽으므로 같이 저장.
     // 갱신 실패는 onboarding 흐름 자체를 막지 않지만, 조용히 삼키면 디버깅이 불가능하므로 로그를 남긴다.
     try {
-      // 이 앱은 커스텀 쿠키(banttang_user_id)로 유저를 식별한다(getCurrentUser).
+      // 이 앱은 커스텀 쿠키(ttingdong_user_id)로 유저를 식별한다(getCurrentUser).
       // Supabase 세션(sb-*)은 항상 있는 게 아니므로 ssr.auth.getUser()로 찾으면
       // 세션이 없을 때 동네 갱신이 통째로 스킵된다 → 위치 설정해도 동네가 안 잡히는 버그.
       const me = await getCurrentUser();

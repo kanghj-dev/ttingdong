@@ -79,7 +79,7 @@ const ALIAS_ICON_COMP: Record<AliasKey, (p: { className?: string }) => JSX.Eleme
 const FALLBACK: Coords = { lat: 37.4842, lng: 126.9296 }; // 신림역
 
 function aliasKey(userId: string, alias: AliasKey) {
-  return `banttang_addr_${userId}_${alias}`;
+  return `ttingdong_addr_${userId}_${alias}`;
 }
 type AliasValue = { label: string; lat?: number; lng?: number };
 export function loadAlias(userId: string, alias: AliasKey): AliasValue | null {

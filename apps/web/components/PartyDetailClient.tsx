@@ -445,7 +445,7 @@ function PickupMap({
     map.setZoomable(false);
     new k.maps.Marker({ position: pos, map });
     // 가게/장소명 말풍선
-    const html = `<div class="banttang-bubble"><div class="banttang-bubble__title">${(name ?? "픽업 장소").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!)}</div><div class="banttang-bubble__tail"></div></div>`;
+    const html = `<div class="ttingdong-bubble"><div class="ttingdong-bubble__title">${(name ?? "픽업 장소").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!)}</div><div class="ttingdong-bubble__tail"></div></div>`;
     new k.maps.CustomOverlay({
       position: pos,
       content: html,

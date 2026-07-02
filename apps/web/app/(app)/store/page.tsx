@@ -159,7 +159,7 @@ export default async function StorePage({
           subtitle: [p.category, p.road_address || p.address].filter(Boolean).join(" · "),
           link,
           image,
-          banttangHref: `/host/new?${fp.toString()}`,
+          ttingdongHref: `/host/new?${fp.toString()}`,
           favoriteKind: "store" as const, // 음식점 = 가게
           initialFavorited: favLinks.has(link),
         };
@@ -176,7 +176,7 @@ export default async function StorePage({
         link,
         image: it.image || null,
         // 쇼핑 결과 → 장보기 탭 + 쇼핑 링크 + 이미지 프리필
-        banttangHref: `/host/new?${sp.toString()}`,
+        ttingdongHref: `/host/new?${sp.toString()}`,
         favoriteKind: "product" as const, // 쇼핑 = 상품
         initialFavorited: favLinks.has(link),
       };

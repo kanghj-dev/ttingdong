@@ -1,8 +1,8 @@
 {
-  "name": "banttang",
+  "name": "ttingdong",
   "version": "0.1.0",
   "private": true,
-  "description": "반띵 — 위치 기반 1인 가구 공동구매 매칭 서비스 (monorepo)",
+  "description": "띵동 — 위치 기반 1인 가구 공동구매 매칭 서비스 (monorepo)",
   "workspaces": [
     "apps/*",
     "packages/*"

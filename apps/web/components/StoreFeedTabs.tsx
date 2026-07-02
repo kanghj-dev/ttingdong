@@ -21,7 +21,7 @@ const RECOMMEND_KEY = "recommend";
 // "핫딜" 탭 — 추천 옆. 모집중 공구(할인율) + 동네 저가 쇼핑.
 const HOTDEAL_KEY = "hotdeal";
 
-function banttangHrefFor(card: FeedCard): string {
+function ttingdongHrefFor(card: FeedCard): string {
   // 모든 카드에 "반띵" 버튼 — 가게명/상품명 프리필해 모집글 생성으로 이동.
   const params = new URLSearchParams({ store: card.title });
   // 네이버 쇼핑 결과(shop)는 장보기 탭으로 열고, 그 쇼핑 링크를 링크 필드에 프리필.
@@ -200,7 +200,7 @@ export function StoreFeedTabs({
                         subtitle={card.subtitle}
                         link={card.link}
                         image={card.image}
-                        banttangHref={banttangHrefFor(card)}
+                        ttingdongHref={ttingdongHrefFor(card)}
                         {...favoritePropsFor(card)}
                       />
                     </div>
@@ -244,7 +244,7 @@ export function StoreFeedTabs({
                   subtitle={card.subtitle}
                   link={card.link}
                   image={card.image}
-                  banttangHref={banttangHrefFor(card)}
+                  ttingdongHref={ttingdongHrefFor(card)}
                   {...favoritePropsFor(card)}
                 />
               </div>
